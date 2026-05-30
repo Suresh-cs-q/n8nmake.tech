@@ -67,7 +67,7 @@ const Footer: React.FC = () => {
                 href={calendlyLink} 
                 variant="primary" 
                 size="lg"
-                className="w-full sm:w-auto px-8 py-4 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-300"
+                className="w-full sm:w-auto px-8 py-4 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition duration-300"
               >
                 Get Your Free Consultation
               </Button>
@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="group bg-white/5 backdrop-blur-sm rounded-xl p-6 hover:bg-white/[0.07] transition-all duration-300"
+                className="group bg-white/5 backdrop-blur-sm rounded-xl p-6 hover:bg-white/[0.07] transition duration-300"
               >
                 <p className="text-neutral-400 mb-2 text-sm uppercase tracking-wider font-medium">
                   Email Us
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
                   href={`mailto:${emailAddress}`} 
                   className="text-primary-light text-lg font-medium hover:text-primary transition-colors duration-300 flex items-center justify-center gap-2 group-hover:scale-105 transform"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                   {emailAddress}
@@ -97,7 +97,7 @@ const Footer: React.FC = () => {
 
               <motion.div
                 variants={itemVariants}
-                className="group bg-white/5 backdrop-blur-sm rounded-xl p-6 hover:bg-white/[0.07] transition-all duration-300"
+                className="group bg-white/5 backdrop-blur-sm rounded-xl p-6 hover:bg-white/[0.07] transition duration-300"
               >
                 <p className="text-neutral-400 mb-2 text-sm uppercase tracking-wider font-medium">
                   Call Us
@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
                   href={`tel:${phoneNumber.replace(/\s/g, '')}`} 
                   className="text-primary-light text-lg font-medium hover:text-primary transition-colors duration-300 flex items-center justify-center gap-2 group-hover:scale-105 transform"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                   {phoneNumber}
@@ -126,22 +126,11 @@ const Footer: React.FC = () => {
               className="flex flex-col md:flex-row justify-between items-center gap-4"
             >
               <p className="text-neutral-400 text-sm">
-                &copy; {new Date().getFullYear()} N8N & Make AI Automation. All Rights Reserved.
+                &copy; {new Date().getFullYear()} N8N &amp; Make AI Automation. All Rights Reserved.
               </p>
-              <div className="flex items-center space-x-6">
-                <a 
-                  href="#privacy" 
-                  className="text-sm text-neutral-400 hover:text-primary-light transition-colors duration-300"
-                >
-                  Privacy Policy
-                </a>
-                <a 
-                  href="#terms" 
-                  className="text-sm text-neutral-400 hover:text-primary-light transition-colors duration-300"
-                >
-                  Terms of Service
-                </a>
-              </div>
+              <p className="text-neutral-400 text-sm">
+                Custom automation built on n8n &amp; Make.com.
+              </p>
             </motion.div>
           </div>
         </div>

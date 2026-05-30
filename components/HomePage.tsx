@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import Section from './Section';
-import PageSEO from './PageSEO';
 import Button from './Button';
+import SEO from './SEO';
+import { CALENDLY_LINK } from '../constants';
 
 interface BenefitItemProps {
   icon: string;
@@ -16,9 +18,9 @@ const BenefitItem: React.FC<BenefitItemProps> = ({ icon, title, description }) =
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.5 }}
-    className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300"
+    className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-card hover:shadow-card-hover transition duration-300"
   >
-    <span className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-2xl bg-primary-lighter text-primary text-3xl shadow-lg shadow-primary/5 group-hover:scale-110 transition-transform duration-300">
+    <span aria-hidden="true" className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-2xl bg-primary-lighter text-primary text-3xl shadow-lg shadow-primary/5 group-hover:scale-110 transition-transform duration-300">
       {icon}
     </span>
     <h3 className="text-xl font-semibold text-neutral-800 mb-3">{title}</h3>
@@ -30,49 +32,50 @@ interface SolutionCardProps {
   icon: string;
   title: string;
   description: string;
+  to: string;
+  linkLabel: string;
 }
 
-const SolutionCard: React.FC<SolutionCardProps> = ({ icon, title, description }) => (
+const SolutionCard: React.FC<SolutionCardProps> = ({ icon, title, description, to, linkLabel }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.5 }}
-    className="flex flex-col p-8 bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300"
+    className="flex flex-col p-8 bg-white rounded-2xl shadow-card hover:shadow-card-hover transition duration-300"
   >
-    <span className="text-4xl mb-6">{icon}</span>
+    <span className="text-4xl mb-6" aria-hidden="true">{icon}</span>
     <h3 className="text-xl font-semibold text-neutral-800 mb-3">{title}</h3>
+    <p className="text-neutral-600 leading-relaxed mb-5">{description}</p>
+    <Link to={to} className="mt-auto inline-flex items-center gap-1 text-primary font-medium hover:text-primary-dark transition-colors duration-200">
+      {linkLabel}
+      <span aria-hidden="true">→</span>
+    </Link>
+  </motion.div>
+);
+
+interface WorkflowCardProps {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const WorkflowCard: React.FC<WorkflowCardProps> = ({ icon, title, description }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+    className="bg-white p-8 rounded-2xl shadow-card h-full flex flex-col hover:shadow-card-hover transition-[box-shadow,transform] duration-300"
+  >
+    <span className="text-3xl mb-5" aria-hidden="true">{icon}</span>
+    <h3 className="text-lg font-semibold text-neutral-800 mb-3">{title}</h3>
     <p className="text-neutral-600 leading-relaxed">{description}</p>
   </motion.div>
 );
 
-interface TestimonialCardProps {
-  quote: string;
-  author: string;
-  company: string;
-}
-
-const TestimonialCard: React.FC<TestimonialCardProps> = ({ quote, author, company }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="bg-white p-8 rounded-2xl shadow-card h-full flex flex-col justify-between hover:shadow-card-hover transition-all duration-300"
-  >
-    <blockquote className="text-neutral-600 italic text-lg leading-relaxed mb-6 relative">
-      <span className="absolute -left-4 -top-2 text-5xl text-primary opacity-20">"</span>
-      {quote}
-    </blockquote>
-    <div>
-      <p className="text-neutral-800 font-semibold">{author}</p>
-      <p className="text-neutral-500">{company}</p>
-    </div>
-  </motion.div>
-);
-
 const HomePage: React.FC = () => {
-  const calendlyLink = "https://calendly.com/n8n-make-ai/30min";
+  const calendlyLink = CALENDLY_LINK;
 
   const handleCalendlyClick = () => {
     window.open(calendlyLink, '_blank', 'noopener,noreferrer');
@@ -101,8 +104,7 @@ const HomePage: React.FC = () => {
 
   return (
     <>
-      <PageSEO path="/" />
-      
+      <SEO />
       {/* Hero Section */}
       <Section bg="neutral-50" id="hero" firstSection>
         <div className="relative max-w-7xl mx-auto pt-20 pb-16 sm:pt-24 sm:pb-20">
@@ -118,7 +120,7 @@ const HomePage: React.FC = () => {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm text-primary text-sm font-medium mb-8 shadow-sm hover:shadow-md transition-all duration-300"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm text-primary text-sm font-medium mb-8 shadow-sm hover:shadow-md transition duration-300"
               >
                 <span className="flex h-2 w-2 relative">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/40"></span>
@@ -163,6 +165,7 @@ const HomePage: React.FC = () => {
                   <span className="relative flex items-center gap-2">
                     Get Started
                     <motion.svg
+                      aria-hidden="true"
                       className="w-5 h-5 transition-transform group-hover:translate-x-1"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -188,18 +191,18 @@ const HomePage: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent opacity-70" />
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { number: '500+', label: 'Workflows Automated', description: 'Streamlined processes' },
-                  { number: '98%', label: 'Client Satisfaction', description: 'Happy customers' },
-                  { number: '10K+', label: 'Hours Saved Monthly', description: 'Increased efficiency' },
-                  { number: '24/7', label: 'Support Available', description: 'Always here to help' }
+                  { number: '2', label: 'Platforms Mastered', description: 'Deep n8n + Make.com focus, not generalists' },
+                  { number: '100%', label: 'Custom-Built', description: 'Tailored to your processes, never templated' },
+                  { number: 'AI', label: 'Built In', description: 'GPT, data analysis, and decisioning in your flows' },
+                  { number: 'Free', label: 'Discovery Call', description: 'We map your automation opportunities first' }
                 ].map((stat, index) => (
                   <motion.div
                     key={index}
                     variants={itemVariants}
-                    className="group relative overflow-hidden bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300"
+                    className="group relative overflow-hidden bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-card hover:shadow-card-hover transition duration-300"
                   >
                     <div className="relative">
-                      <div className="text-3xl font-bold text-gradient mb-2">{stat.number}</div>
+                      <div className="text-3xl font-bold text-gradient mb-2 tabular-nums">{stat.number}</div>
                       <div className="font-semibold text-neutral-800 mb-1">{stat.label}</div>
                       <div className="text-sm text-neutral-600">{stat.description}</div>
                     </div>
@@ -214,7 +217,6 @@ const HomePage: React.FC = () => {
 
       {/* Problem Section */}
       <Section id="problem" bg="white">
-        <PageSEO path="#problem" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -251,18 +253,24 @@ const HomePage: React.FC = () => {
         <div className="grid md:grid-cols-3 gap-8 text-left">
           <SolutionCard
             icon="🔄"
-            title="Expert N8N Automation"
+            title="Expert n8n Automation"
             description="For complex, highly customizable workflows, n8n offers unparalleled power. We build intricate integrations, data manipulations, and backend task automations tailored to your needs, including self-hosted options."
+            to="/services/n8n"
+            linkLabel="Explore n8n automation"
           />
           <SolutionCard
             icon="⚡"
             title="Powerful Make.com Solutions"
             description="Make.com's visual builder and vast connectors excel for streamlining marketing, sales, e-commerce, and reporting. We create effective no-code automations rapidly."
+            to="/services/make"
+            linkLabel="Explore Make.com automation"
           />
           <SolutionCard
             icon="🧠"
             title="AI-Powered Smarts"
             description="Elevate automation with AI. From GPT-driven content generation to AI data analysis and intelligent decision-making, we embed AI into your workflows for peak efficiency."
+            to="/services/ai-automation"
+            linkLabel="Explore AI automation"
           />
         </div>
       </Section>
@@ -295,7 +303,7 @@ const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-neutral-50 p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300"
+              className="bg-neutral-50 p-8 rounded-2xl shadow-card hover:shadow-card-hover transition duration-300"
             >
               <div className="flex justify-center md:justify-start mb-5">
                 <span className="bg-gradient-to-br from-primary to-primary-light text-white text-xl font-bold w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
@@ -340,7 +348,7 @@ const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300"
+              className="bg-white p-8 rounded-2xl shadow-card hover:shadow-card-hover transition duration-300"
             >
               <h3 className="text-xl font-semibold text-primary mb-3">{item.title}</h3>
               <p className="text-neutral-600 leading-relaxed">{item.description}</p>
@@ -351,7 +359,6 @@ const HomePage: React.FC = () => {
 
       {/* Benefits Section */}
       <Section id="benefits" bg="white">
-        <PageSEO path="#benefits" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -374,9 +381,8 @@ const HomePage: React.FC = () => {
         </div>
       </Section>
 
-      {/* Testimonials Section */}
-      <Section id="testimonials" bg="primary-lighter">
-        <PageSEO path="#testimonials" />
+      {/* Automations We Build Section */}
+      <Section id="automations" bg="primary-lighter">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -384,25 +390,43 @@ const HomePage: React.FC = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-neutral-800 mb-4">
-            Loved by Businesses <span className="text-primary">Like Yours</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-neutral-800 mb-4 text-balance">
+            Automations We <span className="text-primary">Build</span>
           </h2>
+          <p className="text-lg text-neutral-600 max-w-3xl mx-auto leading-relaxed text-pretty">
+            A few of the workflows businesses ask us for most. If your process isn't here, it's almost certainly automatable too.
+          </p>
         </motion.div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <TestimonialCard
-            quote="Automating our lead processing cut response time by 90% and increased conversions by 15%! Their n8n expertise was invaluable."
-            author="Alex Martinez"
-            company="CEO, Innovatech Solutions"
+          <WorkflowCard
+            icon="🎯"
+            title="Lead capture to CRM to follow-up"
+            description="New leads flow from forms and ads into your CRM, get enriched, and trigger instant, personalized follow-up so none slip through the cracks."
           />
-          <TestimonialCard
-            quote="We were drowning in manual reporting. They built a Make.com solution that saves us 20 hours per week and gives us real-time insights. Absolutely fantastic!"
-            author="Samantha Lee"
-            company="Operations Manager, Growth Co."
+          <WorkflowCard
+            icon="📊"
+            title="Automated reporting & dashboards"
+            description="Pull data from your tools on a schedule, clean it, and deliver reports or live dashboards—replacing hours of manual copy-paste each week."
           />
-          <TestimonialCard
-            quote="The custom AI automation for our content workflow has been a game-changer. Our productivity is through the roof. Highly recommend!"
-            author="David Chen"
-            company="Marketing Director, Creative Hub"
+          <WorkflowCard
+            icon="🧾"
+            title="Invoicing & document workflows"
+            description="Generate invoices, route approvals, and file documents automatically across your accounting, storage, and email tools."
+          />
+          <WorkflowCard
+            icon="✍️"
+            title="AI content & data pipelines"
+            description="Use GPT to draft, summarize, classify, or analyze at scale—embedded directly into your n8n or Make.com workflows."
+          />
+          <WorkflowCard
+            icon="🔔"
+            title="Alerts & internal notifications"
+            description="Watch the systems that matter and push the right alert to Slack, email, or SMS the moment something needs attention."
+          />
+          <WorkflowCard
+            icon="🔗"
+            title="App-to-app integrations"
+            description="Connect tools that don't talk to each other—syncing data both ways so your stack stays consistent without manual updates."
           />
         </div>
       </Section>

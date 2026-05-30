@@ -6,27 +6,29 @@ interface SEOProps {
   description?: string;
   canonicalUrl?: string;
   ogImage?: string;
+  structuredData?: Record<string, unknown>;
 }
+
+const SITE_URL = 'https://n8nmake.tech';
 
 const SEO: React.FC<SEOProps> = ({
   title = 'N8N & Make AI Automation Services | Enterprise-Grade Business Automation',
   description = 'Transform your business with AI-powered automation using n8n and Make.com. Custom solutions for streamlined operations, increased productivity, and accelerated growth.',
-  canonicalUrl = 'https://n8nmake.tech',
-  ogImage = '/og-image.svg'
+  canonicalUrl = SITE_URL,
+  ogImage = '/og-image.svg',
+  structuredData
 }) => {
-  const structuredData = {
+  const jsonLd = structuredData ?? {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: 'N8N & Make AI Automation Services',
+    name: 'N8N & Make AI Automation',
     description,
     url: canonicalUrl,
-    image: ogImage,
-    telephone: '+92 313 1136263',
+    image: `${SITE_URL}${ogImage}`,
+    telephone: '+923131136263',
     email: 'business@n8nmake.tech',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'Global'
-    },
+    areaServed: 'Worldwide',
+    serviceType: 'Business process automation with n8n and Make.com',
     offers: {
       '@type': 'Offer',
       description: 'AI-Powered Business Automation Solutions'
@@ -68,7 +70,7 @@ const SEO: React.FC<SEOProps> = ({
       
       {/* Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
+        {JSON.stringify(jsonLd)}
       </script>
     </Helmet>
   );

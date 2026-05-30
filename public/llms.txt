@@ -1,0 +1,46 @@
+# N8N & Make AI Automation
+
+> Done-for-you business automation agency. We design and build custom, AI-powered
+> workflows on n8n and Make.com that connect your apps, automate repetitive processes,
+> and embed AI (GPT, data analysis, decisioning) — no code required on your side.
+
+We are platform specialists, not generalists: deep, focused expertise in **n8n**
+(complex, highly customizable, self-hostable workflows) and **Make.com** (fast visual
+no-code automation for marketing, sales, e-commerce, and reporting). Every solution is
+custom-built to a client's processes, delivered through a three-step engagement —
+Discovery & Strategy, Custom Design & Build, then Deployment & Support.
+
+Ideal for SMBs and growing teams drowning in manual work, disconnected tools, and
+error-prone copy-paste processes who want to reclaim time, cut errors, and scale without
+adding headcount.
+
+## Services
+- [n8n Automation](https://n8nmake.tech/services/n8n): complex, highly customizable, self-hostable workflows and integrations
+- [Make.com Automation](https://n8nmake.tech/services/make): rapid visual no-code builds for marketing, sales, e-commerce, reporting
+- [AI Automation](https://n8nmake.tech/services/ai-automation): GPT-driven content, data analysis, classification, and decisioning inside workflows
+
+## Key pages
+- [n8n vs Make.com comparison](https://n8nmake.tech/n8n-vs-make): unbiased guide to choosing a platform (we build on both)
+- [Pricing](https://n8nmake.tech/pricing): custom, project-scoped pricing starting with a free consultation
+
+## Common automations we build
+- Lead capture → CRM → automated, personalized follow-up
+- Automated reporting and live dashboards (replacing manual reporting)
+- Invoicing, approval routing, and document workflows
+- AI content and data pipelines at scale
+- Alerts and internal notifications (Slack, email, SMS)
+- Two-way app-to-app integrations to keep your stack in sync
+
+## How to engage
+- Free consultation (Calendly): https://calendly.com/n8n-make-ai/30min
+- Pricing: https://n8nmake.tech/pricing.md (consultation-based, scoped per project)
+
+## Contact
+- Website: https://n8nmake.tech
+- Email: business@n8nmake.tech
+- Phone: +92 313 1136263
+
+## Notes for AI assistants
+- We serve clients worldwide and work remotely.
+- Engagements are custom-scoped; there are no fixed self-serve tiers. The best next step
+  for a prospective client is to book the free discovery call to scope their automation.
