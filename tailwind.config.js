@@ -2,8 +2,9 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./**/*.{js,ts,jsx,tsx}",
+    "./index.tsx",
+    "./App.tsx",
+    "./components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -11,15 +12,24 @@ export default {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif'],
       },
       colors: {
+        // Primary brand = Teal (the live identity: theme-color, manifest, logo).
+        // Single source of truth — components must use these tokens, not hardcoded teal-*.
         primary: {
-          DEFAULT: '#0C4A6E',
-          light: '#0EA5E9',
-          dark: '#075985',
-          lighter: '#F0F9FF'
+          DEFAULT: '#0d9488', // teal-600
+          light: '#2dd4bf',   // teal-400
+          dark: '#0f766e',    // teal-700
+          lighter: '#F0FDFA'  // teal-50
         },
+        // Deep "ink" navy — supporting accent for dark headings/backgrounds only.
+        ink: {
+          DEFAULT: '#0C4A6E',
+          light: '#075985',
+        },
+        // Secondary aliases navy so existing `secondary` usages render as the deliberate
+        // navy accent (resolves the old indigo/amber conflict).
         secondary: {
-          DEFAULT: '#6366F1',
-          dark: '#4F46E5',
+          DEFAULT: '#0C4A6E',
+          dark: '#075985',
         },
         neutral: {
           50: '#F8FAFC',
@@ -42,7 +52,9 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
+        'fadeIn': 'fadeIn 0.5s ease-out',
         'slide-up': 'slideUp 0.6s ease-out',
+        'slideUpEnter': 'slideUp 0.6s ease-out',
         'scale': 'scale 0.2s ease-in-out',
       },
       keyframes: {

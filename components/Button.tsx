@@ -1,5 +1,5 @@
-
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -20,7 +20,7 @@ const Button: React.FC<ButtonProps> = ({
   type = 'button',
   size = 'md',
 }) => {
-  const baseStyles = 'relative overflow-hidden font-semibold rounded-lg transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white transform active:scale-95';
+  const baseStyles = 'relative overflow-hidden font-semibold rounded-lg transition duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white transform active:scale-[0.96]';
   
   let sizeStyles = '';
   switch (size) {
@@ -39,26 +39,26 @@ const Button: React.FC<ButtonProps> = ({
   switch (variant) {
     case 'primary':
       variantStyles = `
-        bg-gradient-to-br from-primary to-teal-500 text-white
+        bg-gradient-to-br from-primary to-primary-dark text-white
         before:absolute before:inset-0 before:bg-[length:400%_400%] before:bg-gradient-to-br
-        before:from-primary-light before:via-teal-400 before:to-primary
+        before:from-primary-light before:via-primary before:to-primary-dark
         before:opacity-0 before:transition-opacity before:duration-500
         hover:before:opacity-100 focus-visible:ring-primary
         shadow-lg shadow-primary/10 hover:shadow-xl hover:shadow-primary/20
         hover:-translate-y-0.5 hover:scale-[1.02]
-        active:shadow-inner active:scale-95
+        active:shadow-inner active:scale-[0.96]
       `;
       break;
     case 'secondary':
       variantStyles = `
-        bg-gradient-to-br from-secondary to-amber-400 text-white
+        bg-gradient-to-br from-secondary to-ink-light text-white
         before:absolute before:inset-0 before:bg-[length:400%_400%] before:bg-gradient-to-br
-        before:from-amber-300 before:via-secondary before:to-amber-400
+        before:from-ink-light before:via-secondary before:to-ink
         before:opacity-0 before:transition-opacity before:duration-500
         hover:before:opacity-100 focus-visible:ring-secondary
         shadow-lg shadow-secondary/10 hover:shadow-xl hover:shadow-secondary/20
         hover:-translate-y-0.5 hover:scale-[1.02]
-        active:shadow-inner active:scale-95
+        active:shadow-inner active:scale-[0.96]
       `;
       break;
     case 'outline':
@@ -114,14 +114,27 @@ const Button: React.FC<ButtonProps> = ({
     }
   };
 
+  // Internal route links (e.g. "/pricing") use react-router for SPA navigation.
+  if (href && href.startsWith('/')) {
+    return (
+      <Link
+        to={href}
+        onClick={onClick}
+        className={`${baseStyles} ${sizeStyles} ${variantStyles} ${className} inline-block text-center`}
+      >
+        {children}
+      </Link>
+    );
+  }
+
   if (href) {
     return (
       <a
         href={href}
         onClick={handleLinkClick}
         className={`${baseStyles} ${sizeStyles} ${variantStyles} ${className} inline-block text-center`}
-        target={href.startsWith('#') || href.startsWith('/') ? '_self' : '_blank'}
-        rel={href.startsWith('#') || href.startsWith('/') ? '' : 'noopener noreferrer'}
+        target={href.startsWith('#') ? '_self' : '_blank'}
+        rel={href.startsWith('#') ? '' : 'noopener noreferrer'}
       >
         {children}
       </a>

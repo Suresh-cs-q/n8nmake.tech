@@ -1,32 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, NavLink } from 'react-router-dom';
 import Button from './Button';
+import { CALENDLY_LINK } from '../constants';
+
+interface NavItem {
+  to: string;
+  text: string;
+}
 
 const Navbar: React.FC = () => {
-  const [navbarHeight, setNavbarHeight] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  const calendlyLink = "https://calendly.com/n8n-make-ai/30min";
 
   useEffect(() => {
-    if (navRef.current) {
-      setNavbarHeight(navRef.current.offsetHeight);
-    }
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     const handleResize = () => {
-      if (navRef.current) {
-        setNavbarHeight(navRef.current.offsetHeight);
-      }
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
     };
-
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleResize);
     return () => {
@@ -35,31 +28,25 @@ const Navbar: React.FC = () => {
     };
   }, []);
 
-  const navLinks = [
-    { href: '#solution', text: 'Solution' },
-    { href: '#process', text: 'Process' },
-    { href: '#benefits', text: 'Benefits' },
-    { href: '#why-us', text: 'Why Us' },
+  const services: NavItem[] = [
+    { to: '/services/n8n', text: 'n8n Automation' },
+    { to: '/services/make', text: 'Make.com Automation' },
+    { to: '/services/ai-automation', text: 'AI Automation' },
   ];
 
-  const handleAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string | null) => {
-    if (href && href.startsWith('#')) {
-      event.preventDefault();
-      const id = href.substring(1);
-      const element = document.getElementById(id);
-      if (element) {
-        const currentNavbarHeight = navRef.current?.offsetHeight || navbarHeight || 70;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = elementPosition - currentNavbarHeight - 20;
-        
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        
-        setIsMenuOpen(false);
-      }
-    }
+  const navItems: NavItem[] = [
+    { to: '/n8n-vs-make', text: 'n8n vs Make' },
+    { to: '/pricing', text: 'Pricing' },
+  ];
+
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `relative px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+      isActive ? 'text-primary' : 'text-neutral-600 hover:text-primary'
+    }`;
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setIsServicesOpen(false);
   };
 
   return (
@@ -67,47 +54,74 @@ const Navbar: React.FC = () => {
       ref={navRef}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/90 backdrop-blur-lg shadow-lg'
-          : 'bg-transparent'
+      className={`fixed w-full top-0 z-50 transition duration-300 ${
+        isScrolled ? 'bg-white/90 backdrop-blur-lg shadow-lg' : 'bg-white/60 backdrop-blur-sm'
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="flex-shrink-0"
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="flex-shrink-0 text-xl font-bold bg-gradient-to-r from-primary-dark via-primary to-primary-light bg-clip-text text-transparent hover:opacity-80 transition-opacity duration-200"
+            aria-label="N8N & Make AI — home"
           >
-            <a 
-              href="#hero" 
-              onClick={(e) => handleAnchorClick(e, e.currentTarget.getAttribute('href'))}
-              className="text-xl font-bold bg-gradient-to-r from-primary via-teal-500 to-primary bg-clip-text text-transparent hover:opacity-80 transition-opacity duration-200"
-              aria-label="N8N & Make AI, Navigate to Hero Section"
-            >
-              N8N & Make AI
-            </a>
-          </motion.div>
+            N8N & Make AI
+          </Link>
 
           <nav role="navigation" aria-label="Main Navigation" className="hidden md:flex space-x-1 items-center">
-            {navLinks.map((link, index) => (
-              <motion.a
-                key={link.text}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-                href={link.href}
-                onClick={(e) => handleAnchorClick(e, e.currentTarget.getAttribute('href'))}
-                className="relative px-3 py-2 text-neutral-600 hover:text-primary transition-colors duration-200 text-sm font-medium group"
+            {/* Services dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsServicesOpen(true)}
+              onMouseLeave={() => setIsServicesOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setIsServicesOpen((v) => !v)}
+                className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-neutral-600 hover:text-primary transition-colors duration-200"
+                aria-expanded={isServicesOpen}
+                aria-haspopup="true"
               >
-                {link.text}
-                <motion.span
-                  className="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
-                  initial={false}
-                />
-              </motion.a>
+                Services
+                <svg aria-hidden="true" className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <AnimatePresence>
+                {isServicesOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute left-0 top-full pt-2 w-60"
+                  >
+                    <div className="bg-white rounded-xl shadow-card-hover border border-neutral-100 p-2">
+                      {services.map((s) => (
+                        <NavLink
+                          key={s.to}
+                          to={s.to}
+                          onClick={closeMenu}
+                          className={({ isActive }: { isActive: boolean }) =>
+                            `block px-3 py-2 rounded-lg text-sm transition-colors duration-200 ${
+                              isActive ? 'text-primary bg-primary-lighter' : 'text-neutral-600 hover:text-primary hover:bg-primary-lighter'
+                            }`
+                          }
+                        >
+                          {s.text}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} className={linkClass}>
+                {item.text}
+              </NavLink>
             ))}
           </nav>
 
@@ -121,51 +135,21 @@ const Navbar: React.FC = () => {
               aria-label="Main menu"
             >
               <span className="sr-only">{isMenuOpen ? 'Close main menu' : 'Open main menu'}</span>
-              <motion.div
-                animate={isMenuOpen ? "open" : "closed"}
-                className="w-6 h-6 flex flex-col justify-center items-center"
-              >
-                <motion.span
-                  className="w-6 h-0.5 bg-current transform origin-center transition-transform duration-200"
-                  variants={{
-                    open: { rotate: 45, y: 2 },
-                    closed: { rotate: 0, y: 0 }
-                  }}
-                />
-                <motion.span
-                  className="w-6 h-0.5 bg-current my-1 transform origin-center transition-transform duration-200"
-                  variants={{
-                    open: { opacity: 0 },
-                    closed: { opacity: 1 }
-                  }}
-                />
-                <motion.span
-                  className="w-6 h-0.5 bg-current transform origin-center transition-transform duration-200"
-                  variants={{
-                    open: { rotate: -45, y: -2 },
-                    closed: { rotate: 0, y: 0 }
-                  }}
-                />
+              <motion.div animate={isMenuOpen ? 'open' : 'closed'} className="w-6 h-6 flex flex-col justify-center items-center" aria-hidden="true">
+                <motion.span className="w-6 h-0.5 bg-current transform origin-center transition-transform duration-200" variants={{ open: { rotate: 45, y: 2 }, closed: { rotate: 0, y: 0 } }} />
+                <motion.span className="w-6 h-0.5 bg-current my-1 transform origin-center transition-transform duration-200" variants={{ open: { opacity: 0 }, closed: { opacity: 1 } }} />
+                <motion.span className="w-6 h-0.5 bg-current transform origin-center transition-transform duration-200" variants={{ open: { rotate: -45, y: -2 }, closed: { rotate: 0, y: 0 } }} />
               </motion.div>
             </button>
 
             <div className="hidden md:block">
-              <Button 
-                href={calendlyLink} 
-                variant="primary"
-                className="text-sm px-5 py-2.5 shadow-xl shadow-primary/20 hover:shadow-primary/30"
-              >
+              <Button href={CALENDLY_LINK} variant="primary" className="text-sm px-5 py-2.5 shadow-xl shadow-primary/20 hover:shadow-primary/30">
                 Get Free Consultation
               </Button>
             </div>
 
             <div className="md:hidden">
-              <Button 
-                href={calendlyLink} 
-                variant="primary" 
-                size="sm" 
-                className="px-3 py-1.5"
-              >
+              <Button href={CALENDLY_LINK} variant="primary" size="sm" className="px-3 py-1.5">
                 Contact
               </Button>
             </div>
@@ -179,22 +163,39 @@ const Navbar: React.FC = () => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden border-t border-neutral-100"
+              className="md:hidden border-t border-neutral-100 overflow-hidden"
               id="mobile-menu"
             >
               <div className="px-2 pt-2 pb-3 space-y-1">
-                {navLinks.map((link) => (
-                  <motion.a
-                    key={link.text}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    href={link.href}
-                    onClick={(e) => handleAnchorClick(e, e.currentTarget.getAttribute('href'))}
-                    className="block px-3 py-2 rounded-lg text-base font-medium text-neutral-600 hover:text-primary hover:bg-primary-lighter transition-all duration-200"
+                <p className="px-3 pt-2 pb-1 text-xs uppercase tracking-wider text-neutral-400 font-semibold">Services</p>
+                {services.map((s) => (
+                  <NavLink
+                    key={s.to}
+                    to={s.to}
+                    onClick={closeMenu}
+                    className={({ isActive }: { isActive: boolean }) =>
+                      `block px-3 py-2 rounded-lg text-base font-medium transition-colors duration-200 ${
+                        isActive ? 'text-primary bg-primary-lighter' : 'text-neutral-600 hover:text-primary hover:bg-primary-lighter'
+                      }`
+                    }
                   >
-                    {link.text}
-                  </motion.a>
+                    {s.text}
+                  </NavLink>
+                ))}
+                <div className="border-t border-neutral-100 my-2" />
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={closeMenu}
+                    className={({ isActive }: { isActive: boolean }) =>
+                      `block px-3 py-2 rounded-lg text-base font-medium transition-colors duration-200 ${
+                        isActive ? 'text-primary bg-primary-lighter' : 'text-neutral-600 hover:text-primary hover:bg-primary-lighter'
+                      }`
+                    }
+                  >
+                    {item.text}
+                  </NavLink>
                 ))}
               </div>
             </motion.div>
